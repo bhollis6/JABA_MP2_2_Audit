@@ -21,6 +21,6 @@ Task 2 test scripts and barebones notes targeting LlamaMario (`https://github.co
 
 ## Reflection: How AI Was Used
 * **Braden:** Used Gemini 4 Hydrogen to review LlamaMario's Part 1 codebase, write the Task 2 test script (`task2_tests.py`) and clickjacking PoC, and draft the Task 2 notes.
-* **Alexa:** 
+* **Alexa:** Used Codex to review and double-check the audit, test parameters, and payloads. 
 * **Jackson:** 
 * **Adrian:** Used Gemini Hydrogen to give me steps on how to test the requirements for Session Management Requirements.
