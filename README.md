@@ -20,7 +20,7 @@ Task 2 test scripts and barebones notes targeting LlamaMario (`https://github.co
    ```
 
 ## Reflection: How AI Was Used
-* **Braden:** Used Gemini 4 Hydrogen to review LlamaMario's Part 1 codebase, write the Task 2 test script (`task2_tests.py`) and clickjacking PoC, and draft the Task 2 notes.
+* **Braden:** Used Gemini 4 Hydrogen to review LlamaMario's Part 1 codebase, write the Task 2 test script (`task2_tests.py`) and clickjacking PoC, and draft the Task 2 notes. Also used it to fix a few flow and grammar issues in the final writeup PDF.
 * **Alexa:** Used Codex to review and double-check the audit, test parameters, and payloads. 
 * **Jackson:** Used Claude to review LlamaMario's `sessions.py` session-store logic, identify the unbounded anonymous-session-creation weakness, and write the Test Case 3 script (`test_anonymous_session_flood`) and report write-up.
 * **Adrian:** Used Gemini Hydrogen to give me steps on how to test the requirements for Session Management Requirements.
