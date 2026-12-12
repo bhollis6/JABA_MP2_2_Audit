@@ -95,6 +95,41 @@ def test_headers_and_cookie():
         print(f"  Header '{h}':", lower.get(h, "MISSING"))
 
 
+def test_anonymous_session_flood(n=50):
+    """Test Case 3: Unbounded anonymous session creation (no anti-automation).
+
+    Every request without a valid sid cookie makes the server mint a brand-new
+    anonymous session row (sessions._load_session -> _create). There is no cap,
+    rate limit, or proof-of-work, and the only global cleanup (purge_expired)
+    runs once at startup. So an unauthenticated attacker can inflate the
+    server-side session store at will by sending cookieless requests.
+
+    This test sends `n` GET / requests, each from a FRESH client with no stored
+    cookies (so each looks like a new visitor), and confirms the server issues a
+    new, unique sid every time and never throttles.
+    """
+    print("\n=== Test Case 3: Unbounded Anonymous Session Creation (Session-Store Flood) ===")
+    sids = []
+    statuses = []
+    for _ in range(n):
+        client = make_client()  # fresh cookie jar => no sid presented
+        status, headers, _ = send(client, "GET", "/")
+        statuses.append(status)
+        match = re.search(r"sid=([^;]+)", headers.get("Set-Cookie", ""))
+        if match:
+            sids.append(match.group(1))
+
+    print(f"{n} cookieless GET / requests -> status codes seen:", sorted(set(statuses)))
+    print(f"New sid cookies issued: {len(sids)} (unique: {len(set(sids))})")
+    print("Any throttle/lockout (HTTP 429) response:", any(s == 429 for s in statuses))
+    # Every cookieless request should get a 200 and a brand-new unique sid, with
+    # no 429 anywhere: that is the server minting unbounded anonymous sessions.
+    assert statuses == [200] * n
+    assert len(set(sids)) == n
+    assert 429 not in statuses
+
+
 if __name__ == "__main__":
     test_login_bruteforce()
     test_headers_and_cookie()
+    test_anonymous_session_flood()
