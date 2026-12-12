@@ -3,9 +3,9 @@
 Task 2 test scripts and barebones notes targeting LlamaMario (`https://github.com/Kyler-Hix0n/TheCS456Crew`, `Mini_Group_Project_2/`).
 
 ## Files
-- `task2_tests.py` - Runs 2 Task 2 tests (login brute-force / reusable CSRF, missing security headers & persistent cookie).
+- `task2_tests.py` - Runs 3 Task 2 tests (login brute-force / reusable CSRF; missing security headers & persistent cookie; unbounded anonymous session creation).
 - `clickjacking_poc.html` - Simple iframe PoC for `/admin/sessions`.
-- `task2_notes.md` - Barebones notes for the 2 test cases and fix ideas.
+- `task2_notes.md` - Barebones notes for the 3 test cases and fix ideas.
 
 ## How to Run
 1. Clone and start LlamaMario's app:
@@ -22,5 +22,5 @@ Task 2 test scripts and barebones notes targeting LlamaMario (`https://github.co
 ## Reflection: How AI Was Used
 * **Braden:** Used Gemini 4 Hydrogen to review LlamaMario's Part 1 codebase, write the Task 2 test script (`task2_tests.py`) and clickjacking PoC, and draft the Task 2 notes.
 * **Alexa:** Used Codex to review and double-check the audit, test parameters, and payloads. 
-* **Jackson:** 
+* **Jackson:** Used Claude to review LlamaMario's `sessions.py` session-store logic, identify the unbounded anonymous-session-creation weakness, and write the Test Case 3 script (`test_anonymous_session_flood`) and report write-up.
 * **Adrian:** Used Gemini Hydrogen to give me steps on how to test the requirements for Session Management Requirements.
